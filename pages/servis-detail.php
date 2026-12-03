@@ -39,6 +39,10 @@ $daftarSukuCadang = $stmt->fetchAll();
 
 $pilihanLayanan = $pdo->query('SELECT id, nama_layanan, biaya FROM layanan ORDER BY nama_layanan')->fetchAll();
 
+$pilihanSukuCadang = $pdo->query(
+    'SELECT id, kode, nama, stok FROM suku_cadang WHERE stok > 0 ORDER BY nama'
+)->fetchAll();
+
 $terkunci = $servis['status'] === 'selesai';
 $warna = ['menunggu' => 'secondary', 'dikerjakan' => 'warning', 'selesai' => 'success'];
 
@@ -130,14 +134,18 @@ require_once __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 
 <h2 class="h5">Suku Cadang yang Dipakai</h2>
-<div class="table-responsive mb-4">
+<div class="table-responsive mb-3">
     <table class="table table-bordered align-middle">
         <thead class="table-light">
-            <tr><th>Kode</th><th>Nama</th><th class="text-end">Jumlah</th><th class="text-end">Harga Satuan</th><th class="text-end">Subtotal</th></tr>
+            <tr>
+                <th>Kode</th><th>Nama</th><th class="text-end">Jumlah</th>
+                <th class="text-end">Harga Satuan</th><th class="text-end">Subtotal</th>
+                <?php if (!$terkunci): ?><th>Aksi</th><?php endif; ?>
+            </tr>
         </thead>
         <tbody>
         <?php if (!$daftarSukuCadang): ?>
-            <tr><td colspan="5" class="text-center text-muted">Belum ada suku cadang.</td></tr>
+            <tr><td colspan="6" class="text-center text-muted">Belum ada suku cadang.</td></tr>
         <?php endif; ?>
         <?php foreach ($daftarSukuCadang as $d): ?>
             <tr>
@@ -146,11 +154,40 @@ require_once __DIR__ . '/../includes/header.php';
                 <td class="text-end"><?= (int) $d['jumlah'] ?></td>
                 <td class="text-end">Rp <?= number_format($d['harga_satuan'], 0, ',', '.') ?></td>
                 <td class="text-end">Rp <?= number_format($d['jumlah'] * $d['harga_satuan'], 0, ',', '.') ?></td>
+                <?php if (!$terkunci): ?>
+                <td>
+                    <form class="d-inline" method="post" action="servis-suku-cadang-hapus.php"
+                          onsubmit="return confirm('Hapus suku cadang ini dari servis? Stok akan dikembalikan.');">
+                        <input type="hidden" name="id" value="<?= (int) $d['id'] ?>">
+                        <button class="btn btn-sm btn-danger" type="submit">Hapus</button>
+                    </form>
+                </td>
+                <?php endif; ?>
             </tr>
         <?php endforeach; ?>
         </tbody>
     </table>
 </div>
+
+<?php if (!$terkunci): ?>
+<form class="row g-2 mb-4" method="post" action="servis-suku-cadang-tambah.php">
+    <input type="hidden" name="servis_id" value="<?= (int) $servis['id'] ?>">
+    <div class="col-sm-7 col-md-6">
+        <select class="form-select" name="suku_cadang_id" required>
+            <option value="">-- Pilih suku cadang --</option>
+            <?php foreach ($pilihanSukuCadang as $s): ?>
+                <option value="<?= (int) $s['id'] ?>">
+                    <?= htmlspecialchars($s['kode'] . ' - ' . $s['nama']) ?> (stok <?= (int) $s['stok'] ?>)
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <div class="col-5 col-sm-2 col-md-2">
+        <input class="form-control" type="number" name="jumlah" min="1" value="1" required>
+    </div>
+    <div class="col-auto"><button class="btn btn-primary" type="submit">Tambah Suku Cadang</button></div>
+</form>
+<?php endif; ?>
 
 <div class="alert alert-dark d-flex justify-content-between">
     <strong>Total Biaya</strong>
