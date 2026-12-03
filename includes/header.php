@@ -26,6 +26,9 @@ $aktif = fn(string $awalan): string =>
                 <li class="nav-item"><a class="nav-link <?= $aktif('suku-cadang') ?>" href="suku-cadang.php">Suku Cadang</a></li>
                 <li class="nav-item"><a class="nav-link <?= $aktif('servis') ?>" href="servis.php">Servis</a></li>
                 <li class="nav-item"><a class="nav-link <?= $aktif('laporan') ?>" href="laporan-stok.php">Laporan</a></li>
+                <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+                    <li class="nav-item"><a class="nav-link <?= $aktif('pengguna') ?>" href="pengguna.php">Pengguna</a></li>
+                <?php endif; ?>
             </ul>
             <span class="navbar-text me-3"><?= htmlspecialchars($_SESSION['nama'] ?? '') ?></span>
             <a class="btn btn-outline-light btn-sm" href="logout.php">Logout</a>
