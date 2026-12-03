@@ -55,7 +55,7 @@ require_once __DIR__ . '/../includes/header.php';
 </form>
 
 <div class="table-responsive">
-    <table class="table table-bordered table-hover align-middle">
+    <table class="table table-hover align-middle">
         <thead class="table-light">
             <tr>
                 <th>No. Servis</th>
@@ -78,7 +78,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <td><?= htmlspecialchars($row['pelanggan']) ?></td>
                 <td><?= htmlspecialchars($row['plat_nomor']) ?><br>
                     <small class="text-muted"><?= htmlspecialchars(trim($row['merek'] . ' ' . $row['tipe'])) ?></small></td>
-                <td><span class="badge bg-<?= $warna[$row['status']] ?>"><?= htmlspecialchars(ucfirst($row['status'])) ?></span></td>
+                <td><span class="badge status-<?= htmlspecialchars($row['status']) ?>"><?= htmlspecialchars(ucfirst($row['status'])) ?></span></td>
                 <td class="text-end">Rp <?= number_format($row['total_biaya'], 0, ',', '.') ?></td>
                 <td><a class="btn btn-sm btn-primary" href="servis-detail.php?id=<?= (int) $row['id'] ?>">Detail</a></td>
             </tr>

@@ -59,7 +59,7 @@ require_once __DIR__ . '/../includes/header.php';
     <a href="laporan-stok.php">Lihat semua</a>
 </div>
 <div class="table-responsive">
-    <table class="table table-bordered align-middle">
+    <table class="table align-middle">
         <thead class="table-light">
             <tr><th>Kode</th><th>Nama</th><th class="text-end">Stok</th><th class="text-end">Minimum</th></tr>
         </thead>

@@ -20,7 +20,7 @@ require_once __DIR__ . '/../includes/header.php';
 <p class="text-muted">Per <?= date('d/m/Y H:i') ?>, <?= count($data) ?> suku cadang berada di bawah atau sama dengan stok minimum.</p>
 
 <div class="table-responsive">
-    <table class="table table-bordered align-middle">
+    <table class="table align-middle">
         <thead class="table-light">
             <tr>
                 <th>Kode</th><th>Nama</th><th>Kategori</th>

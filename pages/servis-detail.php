@@ -55,7 +55,7 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Servis #<?= (int) $servis['id'] ?>
-        <span class="badge bg-<?= $warna[$servis['status']] ?> fs-6"><?= htmlspecialchars(ucfirst($servis['status'])) ?></span>
+        <span class="badge status-<?= htmlspecialchars($servis['status']) ?> fs-6"><?= htmlspecialchars(ucfirst($servis['status'])) ?></span>
     </h1>
     <a class="btn btn-outline-secondary" href="servis.php">Kembali</a>
 </div>
@@ -69,7 +69,7 @@ require_once __DIR__ . '/../includes/header.php';
         <form class="d-inline" method="post" action="servis-status.php">
             <input type="hidden" name="servis_id" value="<?= (int) $servis['id'] ?>">
             <input type="hidden" name="status_baru" value="dikerjakan">
-            <button class="btn btn-warning" type="submit">Mulai Dikerjakan</button>
+            <button class="btn btn-primary" type="submit">Mulai Dikerjakan</button>
         </form>
     <?php elseif ($servis['status'] === 'dikerjakan'): ?>
         <form class="d-inline" method="post" action="servis-status.php"
@@ -115,7 +115,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <h2 class="h5">Layanan yang Dikerjakan</h2>
 <div class="table-responsive mb-3">
-    <table class="table table-bordered align-middle">
+    <table class="table align-middle">
         <thead class="table-light"><tr><th>Layanan</th><th class="text-end">Biaya</th><?php if (!$terkunci): ?><th>Aksi</th><?php endif; ?></tr></thead>
         <tbody>
         <?php if (!$daftarLayanan): ?>
@@ -130,7 +130,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <form class="d-inline" method="post" action="servis-layanan-hapus.php"
                           onsubmit="return confirm('Hapus layanan ini dari servis?');">
                         <input type="hidden" name="id" value="<?= (int) $d['id'] ?>">
-                        <button class="btn btn-sm btn-danger" type="submit">Hapus</button>
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
                     </form>
                 </td>
                 <?php endif; ?>
@@ -159,7 +159,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <h2 class="h5">Suku Cadang yang Dipakai</h2>
 <div class="table-responsive mb-3">
-    <table class="table table-bordered align-middle">
+    <table class="table align-middle">
         <thead class="table-light">
             <tr>
                 <th>Kode</th><th>Nama</th><th class="text-end">Jumlah</th>
@@ -183,7 +183,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <form class="d-inline" method="post" action="servis-suku-cadang-hapus.php"
                           onsubmit="return confirm('Hapus suku cadang ini dari servis? Stok akan dikembalikan.');">
                         <input type="hidden" name="id" value="<?= (int) $d['id'] ?>">
-                        <button class="btn btn-sm btn-danger" type="submit">Hapus</button>
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
                     </form>
                 </td>
                 <?php endif; ?>
