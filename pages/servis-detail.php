@@ -64,6 +64,30 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="alert alert-<?= htmlspecialchars($flashTipe) ?>"><?= htmlspecialchars($flash) ?></div>
 <?php endif; ?>
 
+<div class="mb-4">
+    <?php if ($servis['status'] === 'menunggu'): ?>
+        <form class="d-inline" method="post" action="servis-status.php">
+            <input type="hidden" name="servis_id" value="<?= (int) $servis['id'] ?>">
+            <input type="hidden" name="status_baru" value="dikerjakan">
+            <button class="btn btn-warning" type="submit">Mulai Dikerjakan</button>
+        </form>
+    <?php elseif ($servis['status'] === 'dikerjakan'): ?>
+        <form class="d-inline" method="post" action="servis-status.php"
+              onsubmit="return confirm('Tandai servis ini selesai? Rincian akan dikunci.');">
+            <input type="hidden" name="servis_id" value="<?= (int) $servis['id'] ?>">
+            <input type="hidden" name="status_baru" value="selesai">
+            <button class="btn btn-success" type="submit">Tandai Selesai</button>
+        </form>
+    <?php elseif ($_SESSION['role'] === 'admin'): ?>
+        <form class="d-inline" method="post" action="servis-status.php"
+              onsubmit="return confirm('Buka kembali servis ini untuk koreksi?');">
+            <input type="hidden" name="servis_id" value="<?= (int) $servis['id'] ?>">
+            <input type="hidden" name="status_baru" value="dikerjakan">
+            <button class="btn btn-outline-secondary" type="submit">Buka Kembali (Admin)</button>
+        </form>
+    <?php endif; ?>
+</div>
+
 <div class="row mb-4">
     <div class="col-md-6 mb-3">
         <div class="card h-100"><div class="card-body">
