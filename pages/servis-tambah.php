@@ -19,8 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($input['nama_pelanggan'] === '' || strlen($input['nama_pelanggan']) > 100) {
         $errors[] = 'Nama pelanggan wajib diisi (maksimal 100 karakter).';
     }
-    if ($input['no_hp'] !== '' && !preg_match('/^[0-9+\- ]{6,20}$/', $input['no_hp'])) {
-        $errors[] = 'No. HP hanya boleh berisi angka, spasi, + dan -.';
+    if ($input['no_hp'] !== '' && !preg_match('/^[0-9]{8,15}$/', $input['no_hp'])) {
+        $errors[] = 'No. HP hanya boleh berisi angka (8-15 digit).';
     }
     if ($input['plat_nomor'] === '' || strlen($input['plat_nomor']) > 15) {
         $errors[] = 'Plat nomor wajib diisi (maksimal 15 karakter).';
@@ -108,8 +108,10 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
         <div class="col-md-5 mb-3">
             <label class="form-label" for="no_hp">No. HP</label>
-            <input class="form-control" type="text" id="no_hp" name="no_hp" maxlength="20"
-                   value="<?= htmlspecialchars($input['no_hp']) ?>">
+            <input class="form-control" type="tel" id="no_hp" name="no_hp" maxlength="15"
+                inputmode="numeric" pattern="[0-9]{8,15}" title="Hanya angka, 8 sampai 15 digit"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                value="<?= htmlspecialchars($input['no_hp']) ?>">
         </div>
     </div>
 
