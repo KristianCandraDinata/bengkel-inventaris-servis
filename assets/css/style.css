@@ -98,7 +98,6 @@ h1.h3 { font-weight: 600; }
 .login-form-box { width: 100%; max-width: 380px; }
 .login-foot { margin-top: 1.5rem; font-size: .875rem; color: var(--muted); text-align: center; }
 
-/* Latar halaman aplikasi (selain login) */
 .app-body {
   background-color: var(--paper);
   background-image: radial-gradient(rgba(38, 44, 51, .10) 1px, transparent 1.3px);
