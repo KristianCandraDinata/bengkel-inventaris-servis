@@ -68,3 +68,32 @@ h1.h3 { font-weight: 600; }
 .status-dikerjakan { background: #f6ecd2; color: #7a5a12; }
 .status-selesai    { background: #dcebe2; color: #25593f; }
 .badge-menipis     { background: #f4dcd8; color: #8f2f25; }
+
+/* Halaman login */
+.login-page { min-height: 100vh; }
+.login-brand {
+  background: var(--chrome); color: #fff;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 2.5rem;
+}
+.login-brand-inner { position: relative; z-index: 1; max-width: 30rem; }
+.login-brand h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: .75rem; }
+.login-brand .login-desc { color: rgba(255, 255, 255, .75); margin-bottom: 0; }
+.login-points { margin-top: 2rem; }
+.login-points p {
+  margin: 0; padding: .85rem 0;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  color: rgba(255, 255, 255, .85);
+}
+.login-gear {
+  position: absolute; right: -110px; bottom: -110px;
+  width: 380px; height: 380px;
+  fill: none; stroke: #fff; opacity: .09;
+}
+.login-form-side {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 2rem 1.25rem;
+}
+.login-form-box { width: 100%; max-width: 380px; }
+.login-foot { margin-top: 1.5rem; font-size: .875rem; color: var(--muted); text-align: center; }

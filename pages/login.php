@@ -8,6 +8,7 @@ if (!empty($_SESSION['user_id'])) {
 }
 
 $error = '';
+$username = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
@@ -39,26 +40,57 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="../assets/css/style.css" rel="stylesheet">
 </head>
 <body>
-<div class="container" style="max-width: 400px; margin-top: 10vh;">
-    <div class="card">
-        <div class="card-body p-4">
-            <h1 class="h4 mb-3 text-center">Login</h1>
-            <?php if ($error): ?>
-                <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
-            <?php endif; ?>
-            <form method="post">
-                <div class="mb-3">
-                    <label class="form-label" for="username">Username</label>
-                    <input class="form-control" type="text" id="username" name="username" required autofocus>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label" for="password">Password</label>
-                    <input class="form-control" type="password" id="password" name="password" required>
-                </div>
-                <button class="btn btn-primary w-100" type="submit">Masuk</button>
-            </form>
+<div class="row g-0 login-page">
+
+    <div class="col-12 col-lg-6 login-brand">
+        <svg class="login-gear d-none d-lg-block" viewBox="0 0 240 240" aria-hidden="true">
+            <circle cx="120" cy="120" r="100" stroke-width="22" stroke-dasharray="15.7 15.7"/>
+            <circle cx="120" cy="120" r="88" stroke-width="2"/>
+            <circle cx="120" cy="120" r="34" stroke-width="2"/>
+            <circle cx="120" cy="120" r="12" stroke-width="2"/>
+        </svg>
+        <div class="login-brand-inner">
+            <h1>Bengkel Inventaris</h1>
+            <p class="login-desc">
+                Pengelolaan inventaris suku cadang dan layanan servis untuk bengkel mobil.
+            </p>
+            <div class="login-points d-none d-md-block">
+                <p>Stok suku cadang terpantau, termasuk yang mulai menipis.</p>
+                <p>Servis dicatat dari kendaraan masuk sampai selesai dikerjakan.</p>
+                <p>Biaya jasa dan suku cadang dihitung otomatis.</p>
+            </div>
         </div>
     </div>
+
+    <div class="col-12 col-lg-6 login-form-side">
+        <div class="login-form-box">
+            <h2 class="h4 mb-1">Login</h2>
+            <p class="text-muted mb-4">Masuk dengan akun yang diberikan admin bengkel.</p>
+
+            <div class="card">
+                <div class="card-body p-4">
+                    <?php if ($error): ?>
+                        <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+                    <?php endif; ?>
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label" for="username">Username</label>
+                            <input class="form-control" type="text" id="username" name="username"
+                                   value="<?= htmlspecialchars($username) ?>" required autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="password">Password</label>
+                            <input class="form-control" type="password" id="password" name="password" required>
+                        </div>
+                        <button class="btn btn-primary w-100" type="submit">Masuk</button>
+                    </form>
+                </div>
+            </div>
+
+            <p class="login-foot">Project UAS Pemrograman Web, Teknik Informatika</p>
+        </div>
+    </div>
+
 </div>
 </body>
 </html>
