@@ -86,8 +86,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </form>
                 </div>
             </div>
-
-            <p class="login-foot">Project UAS Pemrograman Web, Teknik Informatika</p>
         </div>
     </div>
 
