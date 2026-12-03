@@ -11,3 +11,13 @@ function wajib_login(): void
         exit;
     }
 }
+
+// Halaman yang hanya boleh dibuka oleh admin
+function wajib_admin(): void
+{
+    wajib_login();
+    if (($_SESSION['role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        exit('Akses ditolak. Halaman ini hanya untuk admin.');
+    }
+}
