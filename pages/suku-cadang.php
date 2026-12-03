@@ -77,7 +77,11 @@ require_once __DIR__ . '/../includes/header.php';
                 <td class="text-end">Rp <?= number_format($row['harga_jual'], 0, ',', '.') ?></td>
                 <td>
                     <a class="btn btn-sm btn-warning" href="suku-cadang-ubah.php?id=<?= (int) $row['id'] ?>">Ubah</a>
-                    <a class="btn btn-sm btn-danger" href="suku-cadang-hapus.php?id=<?= (int) $row['id'] ?>">Hapus</a>
+                    <form class="d-inline" method="post" action="suku-cadang-hapus.php"
+                        onsubmit="return confirm('Yakin ingin menghapus suku cadang ini?');">
+                        <input type="hidden" name="id" value="<?= (int) $row['id'] ?>">
+                        <button class="btn btn-sm btn-danger" type="submit">Hapus</button>
+                    </form>
                 </td>
             </tr>
         <?php endforeach; ?>
