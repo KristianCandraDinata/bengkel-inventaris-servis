@@ -97,3 +97,23 @@ h1.h3 { font-weight: 600; }
 }
 .login-form-box { width: 100%; max-width: 380px; }
 .login-foot { margin-top: 1.5rem; font-size: .875rem; color: var(--muted); text-align: center; }
+
+/* Latar halaman aplikasi (selain login) */
+.app-body {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(38, 44, 51, .10) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+.app-body::after {
+  content: "";
+  position: fixed; right: -120px; bottom: -120px;
+  width: 380px; height: 380px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240' fill='none' stroke='%23262c33'%3E%3Ccircle cx='120' cy='120' r='100' stroke-width='22' stroke-dasharray='15.7 15.7'/%3E%3Ccircle cx='120' cy='120' r='88' stroke-width='2'/%3E%3Ccircle cx='120' cy='120' r='34' stroke-width='2'/%3E%3Ccircle cx='120' cy='120' r='12' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: .06;
+  pointer-events: none;
+  z-index: -1;
+}
+@media print {
+  .app-body { background: #fff; }
+  .app-body::after { display: none; }
+}
