@@ -22,7 +22,8 @@ $data = $stmt->fetchAll();
 
 // Pesan sekali tampil (diisi oleh halaman tambah, ubah, dan hapus)
 $flash = $_SESSION['flash'] ?? '';
-unset($_SESSION['flash']);
+$flashTipe = $_SESSION['flash_tipe'] ?? 'success';
+unset($_SESSION['flash'], $_SESSION['flash_tipe']);
 
 $judul = 'Data Suku Cadang';
 require_once __DIR__ . '/../includes/header.php';
@@ -33,7 +34,7 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <?php if ($flash): ?>
-    <div class="alert alert-success"><?= htmlspecialchars($flash) ?></div>
+    <div class="alert alert-<?= htmlspecialchars($flashTipe) ?>"><?= htmlspecialchars($flash) ?></div>
 <?php endif; ?>
 
 <form class="row g-2 mb-3" method="get">
