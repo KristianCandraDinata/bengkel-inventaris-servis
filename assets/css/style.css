@@ -1,0 +1,70 @@
+:root {
+  --ink: #1f2933;
+  --muted: #5f6b76;
+  --paper: #f4f5f6;
+  --surface: #ffffff;
+  --line: #d8dde2;
+  --chrome: #262c33;
+  --brand: #2c5a74;
+  --brand-dark: #234a60;
+  --radius: 6px;
+}
+
+body { background: var(--paper); color: var(--ink); }
+main { padding-bottom: 3rem; }
+a { color: var(--brand); }
+h1.h3 { font-weight: 600; }
+
+/* Navbar */
+.app-nav { background: var(--chrome); }
+.app-nav .navbar-brand { font-weight: 600; }
+.app-nav .nav-link { color: rgba(255, 255, 255, .7); }
+.app-nav .nav-link:hover { color: #fff; }
+.app-nav .nav-link.active { color: #fff; font-weight: 600; box-shadow: inset 0 -2px 0 #8fb0c4; }
+
+/* Tombol */
+.btn { border-radius: var(--radius); }
+.btn-primary {
+  --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark); --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark); --bs-btn-active-border-color: var(--brand-dark);
+}
+.btn-success {
+  --bs-btn-bg: #2f6b4f; --bs-btn-border-color: #2f6b4f;
+  --bs-btn-hover-bg: #265a42; --bs-btn-hover-border-color: #265a42;
+  --bs-btn-active-bg: #265a42; --bs-btn-active-border-color: #265a42;
+}
+.btn-outline-secondary { --bs-btn-color: #44505b; --bs-btn-border-color: #aeb7bf; }
+.btn-outline-danger {
+  --bs-btn-color: #a63d33; --bs-btn-border-color: #cf9a94;
+  --bs-btn-hover-bg: #a63d33; --bs-btn-hover-border-color: #a63d33;
+  --bs-btn-active-bg: #a63d33; --bs-btn-active-border-color: #a63d33;
+}
+
+/* Form */
+.form-control, .form-select { border-color: #c5ccd3; border-radius: var(--radius); }
+.form-control:focus, .form-select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 .2rem rgba(44, 90, 116, .18);
+}
+.form-label { font-weight: 500; }
+
+/* Kartu dan tabel */
+.card { border-color: var(--line); border-radius: var(--radius); box-shadow: none; }
+.table-responsive { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.table { margin-bottom: 0; }
+.table thead th {
+  background: #eef1f3; color: var(--muted); font-weight: 600; font-size: .875rem;
+  white-space: nowrap; border-bottom: 1px solid var(--line);
+}
+.table > :not(caption) > * > * { padding: .65rem .8rem; }
+
+/* Pesan */
+.alert { border-radius: var(--radius); }
+
+/* Badge status: latar pucat, teks gelap */
+.badge { font-weight: 500; border-radius: 4px; padding: .4em .65em; }
+.status-menunggu   { background: #e9edf0; color: #3d4852; }
+.status-dikerjakan { background: #f6ecd2; color: #7a5a12; }
+.status-selesai    { background: #dcebe2; color: #25593f; }
+.badge-menipis     { background: #f4dcd8; color: #8f2f25; }
